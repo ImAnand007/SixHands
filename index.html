@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six Hands: scroll and a website gets built</title>
+<meta name="description" content="Scroll, and six cursors draw a complete website for a smart room. Scroll back and they take it apart.">
+<meta name="theme-color" content="#1b2150">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' file:;style-src 'self' file:;font-src 'self' file:;img-src data:;base-uri 'none';form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 3v23l6-6 4 9 5-2-4-9h9z' fill='%23ff6a4d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="page.js"></script><script defer src="crew.js"></script>
+</head>
+<body>
+<header>
+ <b>Six Hands</b><span id="built">0% built</span>
+ <button id="play" type="button">Play</button>
+ <button id="look" type="button" aria-expanded="false" aria-controls="looks">Look</button>
+ <div id="looks" hidden></div>
+</header>
+<main>
+ <section id="stage" aria-labelledby="title">
+  <div class="view">
+   <canvas id="sheet" role="img" aria-label="Six named cursors draw a website for Nook, a smart room sensor. At the end the visitor’s cursor presses its button and the lamp in the picture switches on."></canvas>
+   <div id="intro"><h1 id="title">Six hands build one page</h1><p>Scroll to put them to work. Scroll back and they undo it.</p></div>
+  </div>
+ </section>
+ <section id="end">
+  <h2>That was <span id="jobs"></span> jobs by six cursors</h2>
+  <ul>
+   <li><h3>Everyone has a list</h3><p>Each cursor works through its own jobs, and waits when a job needs something that isn’t drawn yet.</p></li>
+   <li><h3>One canvas</h3><p>The whole page is a single picture. Only the parts you can see get drawn.</p></li>
+   <li><h3>It rests when you do</h3><p>Stop scrolling and the page stops working too, so it’s easy on a phone battery.</p></li>
+  </ul>
+  <button id="again" type="button">Build it again</button>
+ </section>
+</main>
+</body>
+</html>
