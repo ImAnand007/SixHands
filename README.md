@@ -3,7 +3,13 @@
 Scroll, and six cursors draw a complete website for a smart room. Scroll back and they undo it.
 At the end the visitor's cursor presses the button and the lamp comes on.
 
-Open `index.html`. There is nothing to install or build, and it works offline.
+Six Hands explores scroll as a timeline. The cursors sketch, place and style the pieces of a smart-room interface, and you control the speed and direction of the build.
+
+## Try it
+
+Open [index.html](index.html) in a browser. The page works offline. Scroll down to build the interface, then scroll back to reverse the sequence. At the end, click the lamp control to try the finished page.
+
+## Change the drawing
 
 - `page.js`: the drawing. One line is one job: which cursor does it, where, and what colour.
 - `crew.js`: plans who works when, moves the camera and draws everything on one canvas.
