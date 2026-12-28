@@ -211,12 +211,18 @@ function draw(p) {
 const you = { i: 9, wide: {} };
 
 /* ---- running: frames are only asked for while something is moving ---- */
-let pos = 0, before = 0, frame = 0, playing = 0;
+let pos = 0, before = 0, frame = 0, playing = 0, remainder = 0;
 const intro = $("intro");
 const goal = () => clamp(scrollY / V.travel);
 function tick(now) {
-  frame = 0; const dt = Math.min(.05, (now - before) / 1000); before = now;
-  if (playing) { scrollTo(0, scrollY + V.travel * dt / 45); if (scrollY >= V.travel - 2) stop(); }
+  frame = 0; const dt = clamp((now - before) / 1000, 0, .05); before = now;
+  if (playing) {
+    // Browsers can round scroll positions. Carry the fraction so even subpixel steps add up.
+    const target = Math.min(V.travel, scrollY + remainder + V.travel * dt / 45);
+    scrollTo(0, target);
+    remainder = target - scrollY;
+    if (target >= V.travel || scrollY >= V.travel) stop();
+  }
   const to = goal(); pos = calm.matches ? to : lerp(pos, to, 1 - Math.exp(-dt * 9));
   if (Math.abs(to - pos) < 1e-5) pos = to;
   const gone = ease(part(pos, .015, .055)); intro.style.opacity = 1 - gone; intro.style.transform = `translateY(${-50 * gone}px)`; intro.style.visibility = gone < 1 ? "" : "hidden";
@@ -225,7 +231,12 @@ function tick(now) {
 }
 function wake() { if (!frame) { if (performance.now() - before > 100) before = performance.now() - 16; frame = requestAnimationFrame(tick); } }
 function stop() { playing = 0; $("play").textContent = "Play"; }
-$("play").onclick = () => { if (playing) return stop(); if (scrollY >= V.travel - 4) { scrollTo(0, 0); pos = 0; } playing = 1; $("play").textContent = "Pause"; wake(); };
+$("play").onclick = () => {
+  if (playing) return stop();
+  if (scrollY >= V.travel - 4) { scrollTo(0, 0); pos = 0; }
+  before = performance.now(); remainder = 0;
+  playing = 1; $("play").textContent = "Pause"; wake();
+};
 for (const type of ["wheel", "touchstart", "keydown"]) addEventListener(type, e => { if (playing && !e.target.closest?.("#play")) stop(); }, { passive: true });
 $("again").onclick = () => scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" });
 addEventListener("scroll", wake, { passive: true });
