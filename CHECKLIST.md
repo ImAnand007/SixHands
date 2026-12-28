@@ -11,7 +11,7 @@ Checked on 25 December 2026. Update a line when it changes, and check the whole 
 | [ ] | CI/CD | To do | No git repository or automatic checks yet. |
 | [x] | Unit tests | Done | The 11 checks in the portfolio (_source/tests/sixhands.mjs) cover it. |
 | [x] | Smoke tests | Done | The same test opens the page. |
-| [x] | Regression tests | Done | The same test. |
+| [x] | Regression tests | Done | The portfolio checks and the [240 Hz playback check](#playback-check). |
 | – | Dependency audit | Not needed | Uses no packages. |
 | [ ] | Tested on several devices | To do | Checked at phone and desktop sizes, not on a real phone. |
 | [ ] | Tested on slow networks | To do | Not measured. |
@@ -68,3 +68,10 @@ Checked on 25 December 2026. Update a line when it changes, and check the whole 
 | – | Password reset | Not needed | No accounts. |
 | – | Email verification | Not needed | No accounts. |
 | [x] | README | Done | README.md |
+
+## Playback check
+
+From the project folder, run `python -m http.server 8000 --bind 127.0.0.1` and open
+[tests/playback.html](http://127.0.0.1:8000/tests/playback.html). Look for PASS.
+The test simulates two seconds at 240 Hz in a 400 px tall window. Play should
+scroll about 178 px, even though each step is less than half a pixel.

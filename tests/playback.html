@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Six Hands playback check</title>
+<link rel="icon" href="data:,">
+<p id="result">Checking playback…</p>
+<iframe src="../index.html" width="800" height="400" title="Six Hands"></iframe>
+<script>
+window.addEventListener("load", async () => {
+  const result = document.querySelector("#result");
+  const frame = document.querySelector("iframe");
+  const app = frame.contentWindow;
+  try {
+    if (location.protocol === "file:") throw Error("Serve the project over HTTP as described in CHECKLIST.md");
+    await app.document.fonts.ready;
+    app.scrollTo(0, 0);
+    // Let the initial layout and font draws finish before taking control of the clock.
+    await new Promise(resolve => app.requestAnimationFrame(() => app.requestAnimationFrame(resolve)));
+    let now = app.performance.now(), pending = [];
+    app.performance.now = () => now;
+    app.requestAnimationFrame = callback => pending.push(callback);
+    const step = () => {
+      now += 1000 / 240;
+      for (const callback of pending.splice(0)) callback(now);
+    };
+
+    const play = app.document.querySelector("#play");
+    const travel = app.document.querySelector("#stage").offsetHeight - app.innerHeight;
+    play.click();
+    for (let i = 0; i < 480; i++) step();
+    const distance = app.scrollY;
+    const expected = travel * 2 / 45;
+    if (!travel || Math.abs(distance - expected) > 1) {
+      throw Error(`Expected ${expected.toFixed(1)} px after two seconds, got ${distance} px`);
+    }
+    play.click();
+    for (let i = 0; i < 60; i++) step();
+    if (app.scrollY !== distance) throw Error("Play kept scrolling after pause");
+    result.textContent = `PASS — scrolled ${distance} px in two seconds at 240 Hz and paused.`;
+  } catch (error) {
+    result.textContent = "FAIL — " + error.message;
+    throw error;
+  } finally {
+    frame.remove();
+  }
+});
+</script>
+</html>
